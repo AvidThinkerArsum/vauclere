@@ -3,6 +3,7 @@
 import {
   easeInOut,
   motion,
+  type MotionValue,
   useMotionTemplate,
   useMotionValue,
   useScroll,
@@ -10,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useCallback, useEffect, useRef } from "react";
-import { CARS } from "@/lib/site";
+import { CARS, SITE } from "@/lib/site";
 import { useIsMobile, useReduced } from "@/lib/useMedia";
 import { CarSlot } from "@/components/hero/CarSlot";
 import { HeroNav } from "@/components/hero/HeroNav";
@@ -84,6 +85,9 @@ function HeroScroll() {
 
   // Scroll cue fades as soon as the car starts to open; the bottom rule fills with progress.
   const cue = useTransform(p, [0, 0.04, 1], [1, 0, 0]);
+  // The promise fades before the car slides under it, and stops taking clicks once it is gone.
+  const copyO = useTransform(p, [0, 0.07, 1], [1, 0, 0]);
+  const copyV = useTransform(copyO, (o) => (o < 0.02 ? "hidden" : "visible"));
   const cueY = useTransform(p, [0, 0.04, 1], [0, 8, 8]);
 
   const goTo = useCallback((t: number) => {
@@ -129,19 +133,25 @@ function HeroScroll() {
 
         <HeroNav ink={ink} paper={bg} />
 
-        {/* Wordmarks (behind the car) */}
+        {/* Wordmarks (behind the car). Car A's column also carries the promise and the call to action. */}
         <motion.div style={{ color: ink }} className="pointer-events-none absolute inset-0 z-10">
-          <motion.div style={{ x: wmA }} className="absolute left-[6vw] top-[18svh] md:left-[52vw] md:top-1/2 md:-translate-y-1/2">
+          <motion.div
+            style={{ x: wmA }}
+            className="absolute inset-x-0 bottom-[104px] top-[15svh] flex flex-col justify-between px-[6vw] sm:bottom-[124px] md:bottom-28 md:left-[52vw] md:right-[5.5vw] md:top-24 md:justify-center md:gap-[5svh] md:px-0"
+          >
             <Wordmark car="a" />
+            <motion.div style={{ opacity: copyO, visibility: copyV }}>
+              <Promise ink={ink} paper={bg} />
+            </motion.div>
           </motion.div>
-          <motion.div style={{ x: wmB }} className="absolute left-[6vw] top-[18svh] md:left-[1.2vw] md:top-1/2 md:-translate-y-1/2">
+          <motion.div style={{ x: wmB }} className="absolute left-[6vw] top-[15svh] md:left-[1.2vw] md:top-1/2 md:-translate-y-1/2">
             <Wordmark car="b" />
           </motion.div>
         </motion.div>
 
         {/* The car */}
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center pt-[16svh] md:pt-0">
-          <motion.div style={{ x: carX, rotate, scale }} className="aspect-[5/3] w-[136vw] shrink-0 md:w-[min(66vw,112svh)]">
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center pb-[20svh] md:pb-0">
+          <motion.div style={{ x: carX, rotate, scale }} className="aspect-[5/3] w-[min(136vw,64svh)] shrink-0 md:w-[min(66vw,112svh)]">
             <CarSlot morph={morph} explode={explode} className="h-full w-full" />
           </motion.div>
         </div>
@@ -154,7 +164,7 @@ function HeroScroll() {
                 type="button"
                 onClick={() => goTo(TURN_MID)}
                 style={{ opacity: cue, y: cueY }}
-                className="absolute bottom-[calc(100%+16px)] left-0 flex items-center gap-3 rounded-full border border-current/20 bg-white/40 py-2 pl-2.5 pr-4 backdrop-blur-sm transition-colors hover:bg-white/70"
+                className="absolute bottom-[calc(100%+16px)] left-0 hidden items-center gap-3 sm:flex rounded-full border border-current/20 bg-white/40 py-2 pl-2.5 pr-4 backdrop-blur-sm transition-colors hover:bg-white/70"
                 aria-label="Scroll to open the car"
               >
                 <ScrollMark />
@@ -176,12 +186,38 @@ function HeroScroll() {
   );
 }
 
+/** Brand, promise and the two calls to action: on screen from the first paint, before any scrolling. */
+function Promise({ ink, paper }: { ink: MotionValue<string> | string; paper: MotionValue<string> | string }) {
+  const h = SITE.hero;
+  return (
+    <div className="max-w-[34rem]">
+      <p className="eyebrow hidden opacity-80 sm:block">{h.eyebrow}</p>
+      <h1 className="display sm:mt-3 text-[2.15rem] sm:text-5xl md:mt-4 md:text-[clamp(2.2rem,3.5vw,3.9rem)]">
+        {h.headline} <em>{h.headlineItalic}</em>
+      </h1>
+      <p className="mt-3 max-w-[27rem] text-[14px] leading-relaxed opacity-80 md:mt-5 md:text-[15px]">{h.body}</p>
+      <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 md:mt-7">
+        <motion.a
+          href={h.primary.href}
+          style={{ backgroundColor: ink, color: paper }}
+          className="wide inline-flex min-h-12 items-center gap-3 px-5 text-[0.62rem] transition-transform hover:-translate-y-0.5 sm:px-6"
+        >
+          {h.primary.label} <span aria-hidden>→</span>
+        </motion.a>
+        <a href={h.secondary.href} className="wide hidden min-h-12 sm:inline-flex items-center px-3 text-[0.62rem] underline decoration-current/30 underline-offset-[6px] hover:decoration-current">
+          {h.secondary.label}
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function Wordmark({ car }: { car: "a" | "b" }) {
   const c = CARS[car];
   return (
     <div>
       {/* VERDIN is ~6.35em wide in Michroma; 6.4vw keeps it inside the 52vw–95vw column at every desktop width. */}
-      <h2 className="wordmark text-[12.5vw] md:text-[6.4vw]">{c.wordmark}</h2>
+      <p className="wordmark text-[12.5vw] md:text-[6.4vw]">{c.wordmark}</p>
       <p className="eyebrow mt-4 flex items-center gap-3 opacity-75 md:mt-6 md:pl-[0.4vw]">
         <span className="h-px w-8 bg-current opacity-60" />
         <span>{c.line}</span>
@@ -235,8 +271,13 @@ function HeroStill() {
                 <CarSlot morph={id === "a" ? zero : one} explode={zero} still={id} className="h-full w-full" />
               </div>
               <div className="min-w-0">
-                <h2 className="wordmark text-[12.5vw] md:text-[4.6vw]">{c.wordmark}</h2>
+                <p className="wordmark text-[12.5vw] md:text-[4.6vw]">{c.wordmark}</p>
                 <p className="eyebrow mt-5 opacity-75">{c.line}</p>
+                {i === 0 && (
+                  <div className="mt-10">
+                    <Promise ink={c.palette.ink} paper={c.palette.background} />
+                  </div>
+                )}
               </div>
             </div>
             <div className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-[1600px] items-end gap-4 px-5 pb-6 sm:px-10 lg:px-[5.5vw]">

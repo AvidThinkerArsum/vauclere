@@ -23,6 +23,7 @@ export function HeroNav({ ink, paper }: { ink: C; paper: C }) {
       <nav aria-label="Primary" className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 sm:h-24 sm:px-10 lg:px-[5.5vw]">
         <a href="#top" className="-m-2 flex items-center gap-3 p-2" aria-label={`${SITE.company}, back to top`}>
           <LogoMark className="h-7 w-auto sm:h-9" />
+          <span className="wordmark text-[0.72rem] sm:text-[0.8rem]">{SITE.companyCaps}</span>
         </a>
 
         <ul className="hidden items-center gap-[2.6vw] lg:flex">

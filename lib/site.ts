@@ -50,6 +50,14 @@ export const SITE = {
     { label: "Colour", href: "#colour" },
   ],
   cta: { label: "Enquire", href: "#inquiry" },
+  hero: {
+    eyebrow: "Vauclère · Atelier automobile",
+    headline: "Two open cars,",
+    headlineItalic: "built by hand.",
+    body: "Verdin and Sumac are shaped panel by panel by eleven people on the Lac de Vauclère, then finished to the person who will drive them.",
+    primary: { label: "Request a viewing", href: "#inquiry" },
+    secondary: { label: "See both cars", href: "#models" },
+  },
   manifesto: {
     eyebrow: "The house",
     headline: ["Two cars.", "Built slowly,"],
