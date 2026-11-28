@@ -180,7 +180,8 @@ function Wordmark({ car }: { car: "a" | "b" }) {
   const c = CARS[car];
   return (
     <div>
-      <h2 className="wordmark text-[12.5vw] md:text-[8.2vw]">{c.wordmark}</h2>
+      {/* VERDIN is ~6.35em wide in Michroma; 6.4vw keeps it inside the 52vw–95vw column at every desktop width. */}
+      <h2 className="wordmark text-[12.5vw] md:text-[6.4vw]">{c.wordmark}</h2>
       <p className="eyebrow mt-4 flex items-center gap-3 opacity-75 md:mt-6 md:pl-[0.4vw]">
         <span className="h-px w-8 bg-current opacity-60" />
         <span>{c.line}</span>
@@ -234,7 +235,7 @@ function HeroStill() {
                 <CarSlot morph={id === "a" ? zero : one} explode={zero} still={id} className="h-full w-full" />
               </div>
               <div className="min-w-0">
-                <h2 className="wordmark text-[15vw] md:text-[7vw]">{c.wordmark}</h2>
+                <h2 className="wordmark text-[12.5vw] md:text-[4.6vw]">{c.wordmark}</h2>
                 <p className="eyebrow mt-5 opacity-75">{c.line}</p>
               </div>
             </div>
