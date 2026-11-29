@@ -23,6 +23,7 @@ export function Models() {
             </Rise>
             <h2 className="display mt-10 text-[3.2rem] sm:text-7xl lg:text-[6.6rem]">
               <Words text="One quiet," />
+              {" "}
               <br />
               <Words italic="one loud." delay={0.12} />
             </h2>

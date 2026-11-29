@@ -5,7 +5,11 @@ import type { ReactNode } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Word-by-word rise. The wrapper is observed; each word starts clipped below its line. */
+/**
+ * Word-by-word rise. The wrapper is observed; each word starts clipped below its line.
+ * The words themselves are the only copy of the text (no hidden duplicate), so screen readers,
+ * reader modes and copy-paste all get the heading once.
+ */
 export function Words({ text, italic, delay = 0, className }: { text?: string; italic?: string; delay?: number; className?: string }) {
   const words = [
     ...(text ? text.split(" ") : []).map((w) => ({ w, em: false })),
@@ -13,8 +17,7 @@ export function Words({ text, italic, delay = 0, className }: { text?: string; i
   ];
   return (
     <motion.span className={className} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-8% 0px" }}>
-      <span className="sr-only">{`${text ?? ""} ${italic ?? ""}`.trim()}</span>
-      <span aria-hidden>
+      <span>
         {words.map(({ w, em }, i) => (
           <span key={i}>
             <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">

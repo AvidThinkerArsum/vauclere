@@ -45,6 +45,7 @@ export function Inquiry() {
             </Rise>
             <h2 className="display mt-10 text-[3.4rem] sm:text-7xl lg:text-[6.2rem]">
               <Words text="A private" />
+              {" "}
               <br />
               <Words italic="viewing." delay={0.12} />
             </h2>

@@ -63,6 +63,7 @@ export function Colour() {
             </Rise>
             <h2 className="display mt-10 text-[3.2rem] sm:text-7xl lg:text-[6.6rem]">
               <Words text="Painted" />
+              {" "}
               <br />
               <Words italic="by hand, twice." delay={0.12} />
             </h2>

@@ -16,8 +16,10 @@ export function Manifesto() {
 
         <h2 className="display mt-12 text-[3.4rem] sm:text-7xl md:mt-16 lg:text-[8.2rem]">
           <Words text={m.headline[0]} />
+          {" "}
           <br />
           <Words text={m.headline[1]} delay={0.1} />
+          {" "}
           <br />
           <Words italic={m.headlineItalic} delay={0.2} className="text-moss-2" />
         </h2>
