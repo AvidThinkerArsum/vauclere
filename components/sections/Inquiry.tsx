@@ -39,7 +39,7 @@ export function Inquiry() {
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Rise>
-              <Eyebrow n="05" className="text-[#ECEBDF]/60">
+              <Eyebrow n="06" className="text-[#ECEBDF]/60">
                 {SITE.inquiry.eyebrow}
               </Eyebrow>
             </Rise>

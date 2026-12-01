@@ -4,6 +4,7 @@ import { Manifesto } from "@/components/sections/Manifesto";
 import { Anatomy } from "@/components/sections/Anatomy";
 import { Models } from "@/components/sections/Models";
 import { Colour } from "@/components/sections/Colour";
+import { Commission } from "@/components/sections/Commission";
 import { Inquiry } from "@/components/sections/Inquiry";
 import { SiteBar } from "@/components/ui/SiteBar";
 
@@ -17,6 +18,7 @@ export default function Home() {
         <Anatomy />
         <Models />
         <Colour />
+        <Commission />
         <Inquiry />
       </main>
     </MotionConfig>

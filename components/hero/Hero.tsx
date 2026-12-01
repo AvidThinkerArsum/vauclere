@@ -208,6 +208,13 @@ function Promise({ ink, paper }: { ink: MotionValue<string> | string; paper: Mot
           {h.secondary.label}
         </a>
       </div>
+      <ul className="eyebrow mt-7 hidden flex-wrap gap-x-5 gap-y-2 text-[0.56rem] opacity-70 md:flex">
+        {h.facts.map((f) => (
+          <li key={f} className="flex items-center gap-5 [&:not(:first-child)]:before:content-['·']">
+            {f}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

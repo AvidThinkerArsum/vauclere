@@ -32,7 +32,7 @@ export function SiteBar() {
           <span className="wordmark text-[0.7rem]">{SITE.companyCaps}</span>
         </a>
         <ul className="hidden items-center gap-8 md:flex">
-          {SITE.nav.slice(0, 4).map((n) => (
+          {SITE.nav.map((n) => (
             <li key={n.label}>
               <a href={n.href} className="wide inline-flex min-h-11 items-center text-[0.58rem] opacity-75 hover:opacity-100">
                 {n.label}

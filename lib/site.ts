@@ -48,6 +48,7 @@ export const SITE = {
     { label: "Anatomy", href: "#anatomy" },
     { label: "Atelier", href: "#house" },
     { label: "Colour", href: "#colour" },
+    { label: "Commission", href: "#commission" },
   ],
   cta: { label: "Enquire", href: "#inquiry" },
   hero: {
@@ -57,6 +58,7 @@ export const SITE = {
     body: "Verdin and Sumac are shaped panel by panel by eleven people on the Lac de Vauclère, then finished to the person who will drive them.",
     primary: { label: "Request a viewing", href: "#inquiry" },
     secondary: { label: "See both cars", href: "#models" },
+    facts: ["24 cars a year", "14–16 month build", "Viewings at the atelier, London and Geneva"],
   },
   manifesto: {
     eyebrow: "The house",
@@ -72,11 +74,32 @@ export const SITE = {
       { value: "1,400", label: "Hours in every car" },
     ],
   },
+  commission: {
+    eyebrow: "Commission",
+    headline: "Twenty-four a year.",
+    headlineItalic: "Here is how one becomes yours.",
+    terms: [
+      { label: "Build slots", value: "24 a year", note: "Seven 2027 slots remain: four Verdin, three Sumac." },
+      { label: "Lead time", value: "14–16 months", note: "From signed specification to handover. Sumac takes the longer end." },
+      { label: "Deposit", value: "15%", note: "Fully refundable until the first panel is cut, usually month three." },
+      { label: "Price", value: "On request", note: "Quoted in writing after your specification sitting, fixed from then on." },
+    ],
+    steps: [
+      { title: "A viewing", detail: "Drive both cars on the lake road, or have one brought to you. About half a day, no obligation." },
+      { title: "Specification", detail: "Two sittings with the people who will build your car: paint, hide, seat fit, gearing. Samples are posted to you between them." },
+      { title: "The build", detail: "Around 1,400 hours over a year. You receive photographs every month and are welcome at the barn at any point." },
+      { title: "Handover", detail: "At the atelier, with a day on the lake road and the hands who built it. Shipping to anywhere in Europe is included." },
+    ],
+    places: {
+      label: "Where we hold viewings",
+      list: ["The atelier, Lac de Vauclère", "London, by appointment", "Geneva, by appointment", "Your home, anywhere in Europe"],
+    },
+  },
   inquiry: {
     eyebrow: "By appointment",
     headline: "A private viewing.",
     body: "Drive either car on the lake road, or sit with the people who build it. We hold four viewings a month at the atelier and will travel for the right reason.",
-    locations: ["At the atelier", "At your home", "On the lake road (test drive)"],
+    locations: ["At the atelier, with a test drive", "In London", "In Geneva", "At my home"],
   },
   footer: {
     disclaimer:

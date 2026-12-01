@@ -24,6 +24,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Anchored sections clear the slim fixed bar */
+main section[id]:not(#top) {
+  scroll-margin-top: 3.5rem;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);
