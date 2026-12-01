@@ -9,11 +9,30 @@ import { LogoMark } from "@/components/ui/Logo";
 import { PICK_EVENT } from "@/components/sections/Models";
 
 type Sent = { name: string; car: string; where: string };
+type Errors = Partial<Record<"name" | "email" | "tel", string>>;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** Plain checks, worded the way a person at the atelier would put them. Nothing leaves the page. */
+function validate(f: FormData): Errors {
+  const e: Errors = {};
+  const name = String(f.get("name") || "").trim();
+  const email = String(f.get("email") || "").trim();
+  const tel = String(f.get("tel") || "").trim();
+  if (name.length < 2) e.name = "Please tell us your name.";
+  if (!email) e.email = "We need an email address to reply.";
+  else if (!EMAIL.test(email)) e.email = "That email address looks incomplete.";
+  if (tel && (!/^[+()\d\s.-]+$/.test(tel) || tel.replace(/\D/g, "").length < 7)) e.tel = "Please check the number, or leave it blank.";
+  return e;
+}
 
 export function Inquiry() {
   const [car, setCar] = useState<CarId | "both">("a");
   const [sent, setSent] = useState<Sent | null>(null);
+  const [errors, setErrors] = useState<Errors>({});
+  const [tried, setTried] = useState(false);
   const done = useRef<HTMLDivElement>(null);
+  const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     const on = (e: Event) => setCar((e as CustomEvent<CarId>).detail);
@@ -25,9 +44,22 @@ export function Inquiry() {
     if (sent) done.current?.focus();
   }, [sent]);
 
+  // After the first attempt, re-check as the visitor corrects things.
+  function recheck() {
+    if (tried && form.current) setErrors(validate(new FormData(form.current)));
+  }
+
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    const errs = validate(f);
+    setTried(true);
+    setErrors(errs);
+    const first = (["name", "email", "tel"] as const).find((k) => errs[k]);
+    if (first) {
+      e.currentTarget.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
     const name = String(f.get("name") || "").trim().split(" ")[0] || "there";
     const carName = car === "both" ? "both cars" : CAR_LIST.find((c) => c.id === car)!.name;
     setSent({ name, car: carName, where: String(f.get("where") || SITE.inquiry.locations[0]).toLowerCase() });
@@ -87,7 +119,10 @@ export function Inquiry() {
               ) : (
                 <motion.form
                   key="form"
+                  ref={form}
                   onSubmit={submit}
+                  onChange={recheck}
+                  noValidate
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -109,9 +144,9 @@ export function Inquiry() {
                     </div>
                   </fieldset>
 
-                  <Field label="Name" name="name" autoComplete="name" required />
-                  <Field label="Email" name="email" type="email" autoComplete="email" required />
-                  <Field label="Telephone (optional)" name="tel" type="tel" autoComplete="tel" />
+                  <Field label="Name" name="name" autoComplete="name" required error={errors.name} />
+                  <Field label="Email" name="email" type="email" autoComplete="email" required error={errors.email} />
+                  <Field label="Telephone (optional)" name="tel" type="tel" autoComplete="tel" error={errors.tel} />
                   <label className="block">
                     <span className="eyebrow text-[#ECEBDF]/60">Where</span>
                     <select name="where" className="field mt-1 [&>option]:text-ink" defaultValue={SITE.inquiry.locations[0]}>
@@ -122,11 +157,13 @@ export function Inquiry() {
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="eyebrow text-[#ECEBDF]/60">Anything we should know</span>
-                    <textarea name="note" rows={3} className="field mt-1 resize-none" placeholder="The roads you drive, the colour you have in mind…" />
+                    <textarea name="note" rows={3} maxLength={800} className="field mt-1 resize-none" placeholder="The roads you drive, the colour you have in mind…" />
                   </label>
 
                   <div className="flex flex-col gap-4 pt-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="max-w-xs text-[12px] leading-relaxed text-[#ECEBDF]/50">This is a design demo. Submitting shows a confirmation and sends nothing.</p>
+                    <p className="max-w-xs text-[12px] leading-relaxed text-[#ECEBDF]/50">
+                      * Required. This is a design demo: submitting shows a confirmation and sends nothing.
+                    </p>
                     <button
                       type="submit"
                       className="wide inline-flex min-h-13 items-center justify-center gap-3 whitespace-nowrap bg-[#ECEBDF] px-8 py-4 text-[0.66rem] text-[#1E261F] transition-transform hover:-translate-y-0.5"
@@ -159,14 +196,42 @@ export function Inquiry() {
   );
 }
 
-function Field({ label, name, type = "text", autoComplete, required }: { label: string; name: string; type?: string; autoComplete?: string; required?: boolean }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  autoComplete,
+  required,
+  error,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  autoComplete?: string;
+  required?: boolean;
+  error?: string;
+}) {
+  const errId = `${name}-error`;
   return (
-    <label className="block">
-      <span className="eyebrow text-[#ECEBDF]/60">
-        {label}
-        {required && <span aria-hidden> *</span>}
+    <div>
+      <label className="block">
+        <span className="eyebrow text-[#ECEBDF]/60">
+          {label}
+          {required && <span aria-hidden> *</span>}
+        </span>
+        <input
+          name={name}
+          type={type}
+          autoComplete={autoComplete}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errId : undefined}
+          className={`field mt-1 ${error ? "border-b-[#F0A894]" : ""}`}
+        />
+      </label>
+      <span id={errId} aria-live="polite" className="mt-2 block min-h-[1.1rem] text-[12.5px] leading-snug text-[#F0A894]">
+        {error}
       </span>
-      <input name={name} type={type} autoComplete={autoComplete} required={required} className="field mt-1" />
-    </label>
+    </div>
   );
 }
