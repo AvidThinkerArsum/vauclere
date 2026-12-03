@@ -99,7 +99,7 @@ export const SITE = {
     eyebrow: "By appointment",
     headline: "A private viewing.",
     body: "Drive either car on the lake road, or sit with the people who build it. We hold four viewings a month at the atelier and will travel for the right reason.",
-    locations: ["At the atelier, with a test drive", "In London", "In Geneva", "At my home"],
+    locations: ["At the atelier, with a test drive", "In London", "In Geneva", "At your home"],
   },
   footer: {
     disclaimer:
