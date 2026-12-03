@@ -95,6 +95,19 @@ export const SITE = {
       list: ["The atelier, Lac de Vauclère", "London, by appointment", "Geneva, by appointment", "Your home, anywhere in Europe"],
     },
   },
+  questions: [
+    { q: "Can I drive one before committing?", a: "Yes. Every commission starts with a viewing, and most include a drive on the lake road. There is no charge and no obligation." },
+    { q: "What if I change my mind?", a: "The 15% deposit is refunded in full until the first panel is cut, usually in month three. After that it is held against the panels already shaped for you." },
+    { q: "Can you deliver outside Europe?", a: "Yes. Delivery within Europe is included; elsewhere we arrange shipping and registration at cost, and a builder flies out for the handover." },
+    { q: "Who looks after the car afterwards?", a: "We do. The first three annual services are included, collected from your door anywhere in Europe, and every car comes back to the barn it was built in." },
+  ],
+  owners: {
+    label: "From owners · sample quotes, written for this demo",
+    quotes: [
+      { text: "They sent a strip of the hide in the post with a note: hold it in your evening light before you decide.", who: "Verdin owner, Lyon (sample)" },
+      { text: "Fourteen months, a photograph every month, and the man who closed the last seam handed me the key.", who: "Sumac owner, Copenhagen (sample)" },
+    ],
+  },
   inquiry: {
     eyebrow: "By appointment",
     headline: "A private viewing.",

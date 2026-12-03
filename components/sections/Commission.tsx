@@ -71,6 +71,39 @@ export function Commission() {
             </div>
           </Rise>
         </div>
+
+        {/* Owner notes (clearly labelled samples) and the questions people ask before writing */}
+        <div className="mt-24 grid grid-cols-1 gap-16 md:mt-32 lg:grid-cols-12">
+          <Rise className="lg:col-span-5">
+            <p className="eyebrow text-ink-2">{SITE.owners.label}</p>
+            <div className="mt-8 space-y-10">
+              {SITE.owners.quotes.map((o) => (
+                <figure key={o.who}>
+                  <blockquote className="display text-[1.9rem] leading-[1.12] sm:text-[2.2rem]">“{o.text}”</blockquote>
+                  <figcaption className="eyebrow mt-4 text-[0.56rem] text-ink-2">{o.who}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Rise>
+
+          <Rise delay={0.1} className="lg:col-span-6 lg:col-start-7">
+            <h3 className="eyebrow text-ink-2">Before you write</h3>
+            <div className="mt-6 border-t border-ink/15">
+              {SITE.questions.map((item) => (
+                <details key={item.q} className="group border-b border-ink/15">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <span aria-hidden className="relative h-3 w-3 shrink-0">
+                      <span className="absolute inset-x-0 top-1/2 h-px bg-current" />
+                      <span className="absolute inset-y-0 left-1/2 w-px bg-current transition-transform duration-300 group-open:scale-y-0" />
+                    </span>
+                  </summary>
+                  <p className="max-w-xl pb-6 text-[15px] leading-relaxed text-ink-2">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </Rise>
+        </div>
       </div>
     </section>
   );
