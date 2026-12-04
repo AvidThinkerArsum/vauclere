@@ -40,7 +40,7 @@ export function SiteBar() {
             </li>
           ))}
         </ul>
-        <a href={SITE.cta.href} className="wide inline-flex min-h-11 items-center bg-moss px-4 text-[0.58rem] text-paper sm:min-h-9">
+        <a href={SITE.cta.href} className="wide inline-flex min-h-11 items-center bg-moss px-4 text-[0.58rem] text-paper">
           {SITE.cta.label}
         </a>
       </nav>

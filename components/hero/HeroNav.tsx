@@ -38,7 +38,7 @@ export function HeroNav({ ink, paper }: { ink: C; paper: C }) {
             <motion.a
               href={SITE.cta.href}
               style={{ backgroundColor: ink, color: paper }}
-              className="wide inline-flex min-h-9 items-center px-4 text-[0.62rem] transition-transform hover:-translate-y-px"
+              className="wide inline-flex min-h-11 items-center px-5 text-[0.62rem] transition-transform hover:-translate-y-px"
             >
               {SITE.cta.label}
             </motion.a>
@@ -46,7 +46,7 @@ export function HeroNav({ ink, paper }: { ink: C; paper: C }) {
         </ul>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <motion.a href={SITE.cta.href} style={{ backgroundColor: ink, color: paper }} className="wide inline-flex min-h-10 items-center px-3.5 text-[0.56rem]">
+          <motion.a href={SITE.cta.href} style={{ backgroundColor: ink, color: paper }} className="wide inline-flex min-h-11 items-center px-3.5 text-[0.56rem]">
             {SITE.cta.label}
           </motion.a>
           <button
