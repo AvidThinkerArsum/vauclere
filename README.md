@@ -24,7 +24,7 @@ The workflow in `.github/workflows/deploy.yml` builds and publishes the site to 
 
 All names, copy and colours are in **`lib/site.ts`**:
 
-- `SITE`: the company name, nav links, manifesto text, figures, enquiry text and footer disclaimer.
+- `SITE`: the company name, nav links, the hero promise and CTAs (`hero`), manifesto text and figures, commission terms, steps and viewing places (`commission`), buyer questions (`questions`), sample owner quotes (`owners`, always labelled as samples), enquiry text and footer disclaimer.
 - `CARS.a` / `CARS.b`: each car's `wordmark` (the big wide type), `name`, `line`, `description`, `specs` and `anatomy` callouts. Each `palette` sets that car's hero background, stripe colour and ink colour. `paints` is the list of swatches shown in the colour section.
 
 The factory paint of the drawing itself (body, accent and interior) is set in `components/car/palette.ts` (`DEFAULT_PAINT`). Keep it in step with the first entry of each car's `paints`.
@@ -35,7 +35,17 @@ The factory paint of the drawing itself (body, accent and interior) is set in `c
 | --- | --- |
 | `components/hero/Hero.tsx` | The pinned scroll sequence. The keyframes in `K` control explode → turn and colour swap → close, plus the stripes, wordmarks and the 01/02 counter |
 | `components/car/` | The car drawing. `types.ts` is the contract: `morph` 0→1 goes from car A to car B, `explode` 0→1 goes from assembled to fully exploded, and `paint` overrides colours |
-| `components/sections/` | Manifesto, Anatomy (exploded callouts), Models, Colour (paint configurator), Inquiry |
+| `components/sections/` | Manifesto, Anatomy (exploded callouts), Models, Colour (paint configurator), Commission (slots, lead time, steps, questions), Inquiry (validated form with a local success state) |
 | `app/car-lab/page.dev.tsx` | Preview page for the drawing. It is built only by `next dev`, never into the export |
 
 Built with Next.js (App Router, static export), Tailwind CSS v4 and framer-motion. Scroll animation changes only transforms and opacity on the car. Visitors who ask for reduced motion get two still slides instead.
+
+## The enquiry form
+
+The private-viewing form validates name, email and an optional phone number in the browser, shows inline messages tied to each field, and ends in a confirmation that thanks the visitor by name. It never sends anything: there is no fetch, no mailto and no third-party service. To make it real, replace the body of `submit` in `components/sections/Inquiry.tsx` with a call to your own endpoint.
+
+## Accessibility notes
+
+- Each animated heading exists once in the DOM; the word-by-word reveal animates the real text instead of a hidden copy.
+- The hero's promise and call to action are in the first paint at every size, and the page respects `prefers-reduced-motion` (the hero becomes two still slides).
+- A skip link jumps to the viewing form; tap targets are at least 44px.

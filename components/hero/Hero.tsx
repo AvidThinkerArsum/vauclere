@@ -137,7 +137,7 @@ function HeroScroll() {
         <motion.div style={{ color: ink }} className="pointer-events-none absolute inset-0 z-10">
           <motion.div
             style={{ x: wmA }}
-            className="absolute inset-x-0 bottom-[104px] top-[15svh] flex flex-col justify-between px-[6vw] sm:bottom-[124px] md:bottom-28 md:left-[52vw] md:right-[5.5vw] md:top-24 md:justify-center md:gap-[5svh] md:px-0"
+            className="absolute inset-x-0 bottom-[104px] top-[15svh] flex flex-col justify-between px-[6vw] sm:bottom-[124px] md:bottom-28 md:left-[52vw] md:right-[5.5vw] md:top-20 md:justify-center md:gap-[4svh] md:px-0"
           >
             <Wordmark car="a" />
             <motion.div style={{ opacity: copyO, visibility: copyV }}>
@@ -192,7 +192,7 @@ function Promise({ ink, paper }: { ink: MotionValue<string> | string; paper: Mot
   return (
     <div className="max-w-[34rem]">
       <p className="eyebrow hidden opacity-80 sm:block">{h.eyebrow}</p>
-      <h1 className="display sm:mt-3 text-[2.15rem] sm:text-5xl md:mt-4 md:text-[clamp(2.2rem,3.5vw,3.9rem)]">
+      <h1 className="display sm:mt-3 text-[2.15rem] sm:text-5xl md:mt-4 md:text-[clamp(2rem,3.5vw,3.9rem)]">
         {h.headline} <em>{h.headlineItalic}</em>
       </h1>
       <p className="mt-3 max-w-[27rem] text-[14px] leading-relaxed opacity-80 md:mt-5 md:text-[15px]">{h.body}</p>
@@ -204,11 +204,11 @@ function Promise({ ink, paper }: { ink: MotionValue<string> | string; paper: Mot
         >
           {h.primary.label} <span aria-hidden>→</span>
         </motion.a>
-        <a href={h.secondary.href} className="wide hidden min-h-12 sm:inline-flex items-center px-3 text-[0.62rem] underline decoration-current/30 underline-offset-[6px] hover:decoration-current">
+        <a href={h.secondary.href} className="wide hidden min-h-12 lg:inline-flex items-center px-3 text-[0.62rem] underline decoration-current/30 underline-offset-[6px] hover:decoration-current">
           {h.secondary.label}
         </a>
       </div>
-      <ul className="eyebrow mt-7 hidden flex-wrap gap-x-5 gap-y-2 text-[0.56rem] opacity-70 md:flex">
+      <ul className="eyebrow mt-7 hidden flex-wrap [@media(min-width:1024px)_and_(min-height:800px)]:flex gap-x-5 gap-y-2 text-[0.56rem] opacity-70">
         {h.facts.map((f) => (
           <li key={f} className="flex items-center gap-5 [&:not(:first-child)]:before:content-['·']">
             {f}
