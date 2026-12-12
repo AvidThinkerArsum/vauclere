@@ -53,10 +53,12 @@ function HeroScroll() {
   const morph = useTransform(p, [K.open, K.shut], [0, 1]);
 
   // Car placement (% of its own box width), turn and scale.
-  const carXv = useTransform(p, [K.start, K.open, K.shut, K.close], mobile ? [-8, -2, 2, 10] : [-42, -5, 4, 48], {
-    ease: [easeInOut, (t) => t, easeInOut],
-  });
-  const carX = useMotionTemplate`${carXv}%`;
+  // Both placements are computed and CSS picks one (--car-d / --car-m flip at the md breakpoint), so a phone
+  // never paints the desktop position before the media query is read in JS.
+  const ease3 = { ease: [easeInOut, (t: number) => t, easeInOut] };
+  const carXd = useTransform(p, [K.start, K.open, K.shut, K.close], [-42, -5, 4, 48], ease3);
+  const carXm = useTransform(p, [K.start, K.open, K.shut, K.close], [-8, -2, 2, 10], ease3);
+  const carX = useMotionTemplate`calc((${carXd} * var(--car-d) + ${carXm} * var(--car-m)) * 1%)`;
   const rotate = useTransform(p, [K.turnA, K.turnB], [0, 180], { ease: easeInOut });
   const scale = useTransform(
     p,
@@ -151,7 +153,7 @@ function HeroScroll() {
 
         {/* The car */}
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center pb-[20svh] md:pb-0">
-          <motion.div style={{ x: carX, rotate, scale }} className="aspect-[5/3] w-[min(136vw,64svh)] shrink-0 md:w-[min(66vw,112svh)]">
+          <motion.div style={{ x: carX, rotate, scale }} className="aspect-[5/3] w-[min(136vw,64svh)] shrink-0 [--car-d:0] [--car-m:1] md:w-[min(66vw,112svh)] md:[--car-d:1] md:[--car-m:0]">
             <CarSlot morph={morph} explode={explode} className="h-full w-full" />
           </motion.div>
         </div>
