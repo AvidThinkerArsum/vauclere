@@ -18,6 +18,8 @@ npm run build    # static export into out/
 BASE_PATH=/my-repo npm run build
 ```
 
+Run `npm run lint` to check the code with ESLint before committing.
+
 The workflow in `.github/workflows/deploy.yml` builds and publishes the site to GitHub Pages on every push to `main`. Before the first run, replace `/__REPO__` in that file with `/<your-repo-name>`, then set **Settings → Pages → Source** to "GitHub Actions".
 
 ## Change names, copy and colours
@@ -49,3 +51,7 @@ The private-viewing form validates name, email and an optional phone number in t
 - Each animated heading exists once in the DOM; the word-by-word reveal animates the real text instead of a hidden copy.
 - The hero's promise and call to action are in the first paint at every size, and the page respects `prefers-reduced-motion` (the hero becomes two still slides).
 - A skip link jumps to the viewing form; tap targets are at least 44px.
+
+## Before the December upgrade
+
+The page was reworked in December. To see the earlier version, run `git checkout pre-upgrade` (and `git checkout main` to come back).
